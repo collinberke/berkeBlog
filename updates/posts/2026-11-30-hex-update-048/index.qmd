@@ -1,0 +1,88 @@
+---
+title: "The Hex Update: Issue 048"
+date: "2026-11-30"
+author: "Collin K. Berke, Ph.D."
+description: "Changing content investment economics; What is the cost of attention?; Streaming executives' tenure; and some other cool things I came across this week"
+format:
+  html:
+    link-external-newwindow: true
+toc: true
+from: markdown+emoji
+categories:
+  - the hex update
+  - media
+---
+
+# Let's catch up
+
+Hey, hey, hey, folks.
+Welcome to Issue 048.
+If you're in the U.S., I hope you had a restful holiday.
+Now it's back to work for a few weeks, followed by some more time to enjoy the holidays.
+So, it's a great time to keep learning something new.
+Let's get started.
+
+# Three things
+
+Here's what caught my attention this week:
+
+### [The changing economics of content investment](https://kpmg.com/us/en/media/news/kpmg-media-content-spend-analysis-2026.htm.html) (report)
+
+This report, compiled by [KPMG](https://kpmg.com/us/en.html), highlights the effect growing content costs has on media organizations.
+The report emphasizes the focus is not just subscriber growth or reach, but now a greater focus on the ROI of content engagement.
+The report also discusses the role film and TV, sports, and creator-led formats play within media organization's content portfolios.
+I've been reflecting on this quote:
+
+> As content portfolios expand and spend rises, media companies are under more pressure to understand what engagement is worth.
+> Increasingly, the answer comes down to whether audiences stay longer, return more often, and generage more value through subscriptions, advertising, or both.
+
+The whole report is worth a read.
+Check it out.
+
+### [How Much Does 1% of TV Attention Cost?](https://stateofthescreens.com/p/how-much-does-1-of-tv-attention-cost) (blog)
+
+This blog post was the source that pointed me to the KPMG report.
+It goes a little further by exploring one main question: What is the content cost needed to capture 1% of U.S. TV time?
+Despite providing an estimate, ~$1.3B, it also highlights the ROI content spend has for the big media companies in terms of attention.
+The gap between YouTube's dollars spent per 1% of TV time share to the other media companies was quite staggering (i.e., YouTube = $500M, Netflix = $700M, Amazon = $1.1B, followed by several others).
+
+### [How long do streaming executives last?](https://stephenfollows.com/p/how-long-do-streaming-executives-last) (blog)
+
+Linked is an interesting analysis.
+It's aim was to better understand how long streaming executives stayed in their positions.
+It also provided some insight into some of the reasons why executives no longer held these positions.
+
+Check out the links above for the full story in each item, not just my brief summary and analysis.
+
+# What I found interesting this week
+
+With winter upon us, I became really intrigued by the change in daylight hours.
+I even experimented with R's [`suncalc`](https://cran.r-project.org/web/packages/suncalc/readme/README.html) package to calculate sunrise and sunset times.
+While experimenting, I ran into a couple concepts I knew nothing about.
+This included learning about the [Golden Hour](https://en.wikipedia.org/wiki/Golden_hour_(photography)).
+I was also was fascinated by the different definitions of twilight, which I had no idea had very specific definitions.
+Wikipedia has an informative [article](https://en.wikipedia.org/wiki/Twilight) on the subject.
+[weather.gov](https://www.weather.gov/) also has a good [explainer](https://www.weather.gov/fsd/twilight) with additional definitions.
+This was just another example of learning something new by digging a little deeper into a topic.
+
+## Cool things I recently bumped into
+
+A collection of links to things I've found cool recently (or was reminded are cool).
+
+* [The Cowbell King](https://johnmackintosh.com/blog/more-cowbell/) (blog)
+* [The danger of “shutting up and calculating”](https://www.taxresearch.org.uk/Blog/2026/11/29/the-danger-of-shutting-up-and-calculating/#gsc.tab=0) (blog)
+* [A Web Built for Reading](https://writingslowly.com/2026/11/29/a-web-built-for-reading.html) (blog)
+
+That's it for this update.
+
+Here's to a great start to your week.
+I hope it's a productive one.
+
+Cheers 🎉!
+
+# Let's connect
+
+If you found this content useful, please share.
+If you find these topics interesting and want to discuss further, let's connect:
+
+{{< include ../../../.includes/_connect.qmd >}}
