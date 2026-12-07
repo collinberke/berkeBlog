@@ -1,0 +1,198 @@
+---
+title: "Terminal aliases I like, and ones I'd like to use more"
+description: "Blogvent 2026 post 02"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-06"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - terminal
+  - zsh
+  - productivity
+---
+
+It's day 06 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+I'm a little behind, but I'm catching up.
+
+I *really* enjoy using the terminal.
+One frustrating bit of working in this environment is having to remember and type long strings of commands.
+However, aliases are a tool you can customize to make you more efficient.
+So, that's my focus for this post: highlight some of the terminal aliases I like and share some I'd like to use more of.
+
+If you're not familiar with terminal aliases, this [YouTube video](https://www.youtube.com/watch?v=RPyXCKMhNew) from [@TravisMedia](https://www.youtube.com/@TravisMedia) is quite informative.
+There's a bonus here, the video also contains some aliases every developer should know.
+
+Before I start, I need to mention I'm a [zsh](https://ohmyz.sh/) user.
+Some of the aliases listed here either come out of the box from using zsh, others come from [zsh plugins](https://github.com/ohmyzsh/ohmyzsh/wiki/plugins), and some are ones I've created.
+
+# The ones I like
+
+## Easily navigate directories
+
+Tired of having to do the following:
+
+```bash
+cd ../..
+cd ~/some-long/string/to/a-specific-directory/youd/like/to-navigate/to
+```
+
+You can use these aliases instead:
+
+```bash
+...   # equivalent to ../..
+....  # equivalent to ../../..
+..... # equivalent to ../../../..
+```
+
+## A quick view of git commits
+
+This one comes out of the box with [zsh's git plugin](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git). 
+
+I like seeing my git commit history without the added context.
+So, I was a big user of:
+
+```bash
+git log --oneline
+```
+
+No more.
+Now I just use the following alias:
+
+```bash
+glo
+```
+
+It's also easy to remember because I think of it like "let that git commit history glow."
+
+## Navigating to what's important
+
+When working with tools (e.g., Teams, Email, cloud services, repos, etc.), I trend towards using the browser.
+Make your life easier by creating an alias or two to easily navigate to these tools.
+It's as simple as doing the following:
+
+```bash
+email='open https://path-to-email.com/mail/inbox'
+teams='open https://teams.cloud.microsoft/'
+importantTool='open https://url-to-a-tool-you-use-a-lot.com/'
+```
+
+You can even set up several aliases as a 'start your day' command to open your most commonly used tools.
+
+Here's a bonus one, as we're getting into the winter weather season:
+
+```bash
+weather='open https://www.weather.gov/oax/'
+```
+
+You can modify the slug for your specific region.
+Here's a [list of regions](https://en.wikipedia.org/wiki/List_of_National_Weather_Service_Weather_Forecast_Offices).
+
+## Search the web
+
+Here's an alias from the [web-search](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/web-search) [zsh plugin](https://github.com/ohmyzsh/ohmyzsh/wiki/plugins).
+
+You can do things like the following:
+
+```bash
+google cool scenic backgrounds
+github awesome quarto
+github awesome rstats
+youtube chill focus music
+```
+
+This plugin supports a wide array of search engines.
+Just check out the docs for a list.
+
+## Music and Volume
+
+I use YouTube to listen to music, often when I'm working.
+However, the front page is quite sticky when navigating to my playlists--the DIY videos always grab my attention.
+Before you know it...poof...there goes 20 mins.
+I have a collection of playlists (e.g., songs, ambient, and playlists) I've curated over time.
+So, I've created the following aliases to navigate to them directly.
+
+```bash
+bangersAmbient="open https://www.youtube.com/watch\?v=slug-to-playlist"
+bangersSongs="open https://www.youtube.com/watch\?v=slug-to-playlist"
+bangersPlaylists="open https://www.youtube.com/watch\?v=slug-to-playlist"
+```
+
+Oh, I also have some aliases for volume control.
+I have an obession about keeping volume controls in multiples of five (e.g., 10, 20, 25, etc.).
+Don't ask, it's just a personal preference.
+
+On a mac, you can do the following to set a specific volume setting you use most often.
+
+```bash
+volMute='osascript -e '\''set volume output volume 0'\'
+volChill='osascript -e '\''set volume output volume 15'\'
+volProductive='osascript -e '\''set volume output volume 35'\'
+volBanger='osascript -e '\''set volume output volume 75'\'
+```
+
+My only quarel with this is these settings vary in loudness based on if I'm using my AirPods vs. my over the ear headphones.
+I usually default to settings for whichever one I'm using most often.
+Indeed, I'm sure there's some more noodling here I could do to modify these settings based on the outputted audio device.
+
+# The ones I want to use more
+
+If you type `alias` in your terminal, you'll get a list of all the available aliases in your terminal.
+
+```bash
+alias
+```
+
+`grep` can also be used if you're looking for something specific:
+
+```bash
+alias | grep "git"
+```
+
+I took a moment to review the list of my aliases to see if there were any I'd like to use more regularly.
+Here's a couple.
+
+# Navigate using the directory stack
+
+I didn't know much about the directory stack before looking into it.
+You can see it by typing the following in your terminal `dirs -v`.
+From there you can use the numbers 1 through 9 to navigate to those directories on the stack.
+
+```bash
+1 # equivalent to cd -1
+2 # equivalent to cd -2
+3 # equivalent to cd -3, all the way up to 9
+```
+
+# Get more information about commits
+
+Wanna see some more context around commits? 
+Use the following alias:
+
+```bash
+glg # equivalent to git log --stat
+```
+
+# Check out a PR
+
+Here's a bonus one, if you have [GitHub's command line tool](https://cli.github.com/).
+You can also set aliases for this specific set of tools.
+Here's one I need to use more:
+
+```bash
+co 15 # equivalent to pr checkout 15
+```
+
+This would make it easier and and more efficient to checkout pull requests.
+
+I hope this was helpful, or at the very least informative.
+Give aliases a try!
+
+Post 02, filed.

@@ -1,0 +1,39 @@
+---
+title: "Blogvent 2026, a post a day for 25 days"
+description: "Blogvent 2026 post 01"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-06"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+---
+
+Today is day 06 of Blogvent, a challenge to publish a blog post a day for 25 days up until Christmas (December 25).
+
+I've been following others' blog posts:
+
+* [Cassidy William's blog,](https://cassidoo.co/) who wrote the [post](https://cassidoo.co/post/blogvent-wrap-up-2025/) I first bumped into about the idea
+* [Conor Meagher's blog](https://conr.dev/posts/2026/12/i-just-blogvent-myself/)
+* [Ben Hong's blog](https://www.bencodezen.io/blog)
+* [Jake Worth's blog](https://www.jakeworth.com/posts/my-blogs-architecture/), who drafted a really good [list of prompts](https://www.jakeworth.com/posts/prompts-for-blogvent/) for inspiration
+
+I'm sure others are out there, but these are the ones I've come across.
+
+I've been on the fence if I could commit myself or even have enough ideas to write a post every day.
+However, I felt motivated to contribute in some small way.
+Also, the blog portion of my site has stalled as of recent, so I saw this to be a good kick starter to motivate me to get back to writing some posts.
+
+So, I'm jumping in late.
+Better late then never, right?
+I'll commit myself to drafting a few extra posts in the future.
+I promise.
+
+Post 01, filed.
