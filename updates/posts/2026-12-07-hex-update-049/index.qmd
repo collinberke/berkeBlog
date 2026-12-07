@@ -1,0 +1,107 @@
+---
+title: "The Hex Update: Issue 049"
+date: "2026-12-07"
+author: "Collin K. Berke, Ph.D."
+description: "Netflix's Still Watching report; BBC acquires its first microdrama; Heartbeats over datapoints; and some other cool things I came across this week"
+format:
+  html:
+    link-external-newwindow: true
+toc: true
+from: markdown+emoji
+categories:
+  - the hex update
+  - media
+---
+
+# Let's catch up
+
+Welcome to Issue 049.
+
+It's still hard to believe we're already into December.
+As we're on the cusp of winter, I'm reminded of how much I enjoy when the seasons change.
+The transitions in color, weather, and environment add to our lived experience.
+It makes me appreciate the many different cycles that make up our lives.
+
+Nevertheless, let's get to learning.
+
+# Three things
+
+Here's what caught my attention this week:
+
+### [Still Watching 2026](https://advertising.netflix.com/en-us/still-watching/) (report)
+
+Here's a report from Netflix ads, which challenges the definition of attention when it comes to watching streaming content.
+It also provides insight into how Gen Z and Millennials view their time spent streaming.
+I really like the thesis of the report:
+
+> People haven't lost the ability to pay attention.
+> We've raised the bar for what deserves it.
+
+Some striking statistics that caught my attention include:
+
+* 82% of younger audiences say they've become more selective about the content they consume.
+* 83% of younger audiences say they turn to streaming when seeking to fully engage with entertainment content.
+* 72% of these audiences say watching the same content as others gives them a sense of belonging.
+
+The report then wraps up by providing some strategic direction for marketers.
+
+### [BBC Buys First Microdrama With Cooking Thriller ‘Chef’s Kiss’](https://deadline.com/2026/11/bbc-buys-first-microdrama-chefs-kiss-zdf-bbc-studios-1237235175/) (article)
+
+When I first heard about Microdramas, I was surprised by their growing popularity.
+This [podcast episode](https://podcasts.apple.com/us/podcast/the-weird-big-business-of-microdramas/id1080467174?i=1000786031911) oriented me to just how big of a business microdramas are becoming.
+This reported acquisition by the BBC now solidifies microdramas' or the very least vertical video's importance for media organization's content portfolios.
+It also serves as another example of the opportunity short-form, scripted, vertical video content plays within the media and entertainment space.
+
+### [That's Not A Datapoint - That's a Heartbeat](https://jacobsmedia.com/thats-not-a-datapoint-thats-a-heartbeat/) (blog)
+
+This post, authored by [Frank Jacobs](https://jacobsmedia.com/our-team/), reflects on how marketers for large, legacy consumer packaged goods brands (e.g., Coke) approach marketing for products that have "run out of gas."
+It goes further by applying how these approaches can be used by legacy media.
+The takeaway theme from the article was clear: get closer and pay attention to your customers.
+Being more of a data oriented person, it made me reflect a little on how other approaches to understanding your audience has immense value.
+I also appreciated the [report](https://www.mediapost.com/publications/article/418901/coca-cola-pg-explain-how-stalled-brands-are-reca.html) this post was based on.
+
+Check out the links above for the full story in each item, not just my brief summary and analysis.
+
+# What I found interesting this week
+
+I've bumped into several blogs taking part within [Blogvent](https://conr.dev/posts/2026/12/i-just-blogvent-myself/), an annual event where blog authors draft a post every day for 25 days up to Christmas (Dec. 25).
+I was on the fence if I could commit to this given my current bandwidth.
+As I started to see some folk's posts, I became motivated to contribute.
+The blog section of my site hasn't gotten much attention, lately (I've been writing these updates).
+So, I saw this as a good kick starter for the year ahead.
+
+Even though I'm a little late in starting (I promise I'll catch up), I've drafted my first two posts:
+
+* [Blogvent 2026, a post a day for 25 days](https://www.collinberke.com/blog/posts/2026-12-06-blogvent-01-welcome)
+* [Terminal aliases I like, and ones I'd like to use more](https://www.collinberke.com/blog/posts/2026-12-06-blogvent-02-terminal-aliases-i-like)
+
+You should check them out.
+Maybe even join in.
+There's still time!
+
+## Cool things I recently bumped into
+
+A collection of links to things I've found cool recently (or was reminded are cool).
+
+* [Life Measured in Seasons](https://nicolehammer.substack.com/p/life-measured-in-seasons) (blog)
+* [A Personal Inventory](https://brandons-journal.com/post/a-personal-inventory) (blog)
+* [The World's Largest Wildlife Crossing Opens Near Los Angeles](https://www.nytimes.com/2026/12/02/us/wildlife-crossing-los-angeles.html) (article)
+
+That's it for this update.
+Maybe take a moment this week to reflect on this transition in season wherever you live.
+What do you enjoy about it?
+The weather?
+The availability of different activities?
+The change in environment?
+Hopefully you can find something to celebrate.
+
+Here's to a great start to your week. I hope it's a good one.
+
+Cheers 🎉!
+
+# Let's connect
+
+If you found this content useful, please share.
+If you find these topics interesting and want to discuss further, let's connect:
+
+{{< include ../../../.includes/_connect.qmd >}}
