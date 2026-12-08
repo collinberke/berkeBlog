@@ -1,0 +1,62 @@
+---
+title: "Screen recording on an iPhone"
+description: "Blogvent 2026 post 03"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-07"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - iphone
+  - productivity
+---
+
+It's day 07 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+This is post #03 for me, and I'm still aiming to catch up.
+
+A week ago, I had to train some folks on how to change a few settings on a mobile app.
+If it were something I could do via a computer, I'd usually just record a screencast or do a live demo.
+However, in this particular case I had to demonstrate these options using my iPhone.
+
+I first thought of a few solutions:
+
+* Take some screenshots and organize it into some type of slide deck. Eh, too much time.
+* Remote into a Teams call and share my phone screen. Nah, I'd have to juggle too many things.
+
+I also only had about five to seven minutes to do this brief training, so these two solutions seemed like too much overhead.
+
+I then had a thought: if I can do a screencast on my Mac, then there's got to be a way to do it via my iPhone, right?
+After some research, I found out this was actually pretty easy.
+
+# Add screen recording to control center, then record
+
+Here's what you need to do:
+
+1. Add the screen recording control to control center.
+2. Open control center (swipe from the top right of your home screen) and click the little plus (+) to add the control.
+3. Find and add the control.
+4. Then, close and re-open control center again.
+5. Click the screen recording control to start a recording. You can also long-press the control for more options.
+6. Once you're done recording, you can click the screen recording button to stop the recording.
+7. Access your recording from the photos application.
+
+This [video](https://www.youtube.com/watch?v=oMR4XZGF4lY) from [@applesupport](https://www.youtube.com/@applesupport) demonstrates these steps.
+
+# A bonus: convert your video to a gif
+
+Oh, one more thing.
+You can use iOS's Shortcuts to create a gif of a video.
+I found this [video](https://www.youtube.com/watch?v=ppp5VYMB2pE) from [@Technomentary](https://www.youtube.com/@Technomentary) helpful.
+
+Pretty simple thing I didn't know how to do before, but now I do.
+
+I hope you found this helpful.
+
+Post 03, filed.
