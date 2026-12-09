@@ -1,0 +1,73 @@
+---
+title: "Notes on best practices for Google Dataform's workflow lifecycle"
+description: "Blogvent 2026 post 04"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-08"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - google cloud
+  - dataform
+---
+
+It's day 08 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+This is post #04 for me, and I'm still aiming to catch up.
+
+For this post, I spent some time reviewing [Google Dataform's docs](https://docs.cloud.google.com/dataform/docs/managing-code-lifecycle) demonstrating best practices for workflow lifecycles.
+
+The docs highlight examples of its main suggestion: isolate development workflow executions from production tables in BigQuery.
+Why?
+The answer is pretty clear: so end users can navigate to production tables and the risk of accidental data use is limited.
+
+The docs share three different strategies, which are based on the size of the team using them:
+
+* Split development and production tables by schema.
+* Split development and production tables by schema and Google Cloud project.
+* Split development, staging, and production tables per Google Cloud project.
+
+After reading each, given I work with a small team, the split development and production tables by schema approach seemed the most sensible.
+
+It's really a straightforward approach from my reading, where development tables are suffixed and run in a separate environment from production tables.
+One advantage to this approach is less overhead, as both the development and production tables are stored in one Google Cloud project.
+
+This solution requires some configuration of the workflow settings, workspace overrides, and release configuration settings.
+All the workflow settings are managed using the `workflow_settings.yaml` file in the repository.
+Two settings will be modified: `defaultProject` and `defaultDataset`.
+It will look something like this:
+
+```yaml
+defaultProject: web-analytics
+defaultDataset: analytics
+```
+
+Then, you have to change two settings related to the workspace's repository.
+One is located in the Settings section of your Dataform repository, the workspace override.
+The other will be in Releases & Scheduling, the release configuration.
+For the Workspace override, you'll set your schema suffix (e.g., "dev").
+For the Release configuration, you'll point to a Git commitish (e.g., "main").
+Some of these steps were confusing at first, as the docs made it seem like they needed to be added to a file in the configuration.
+So, it took me a second to understand what I needed to do.
+
+I still have some noodling to do with this, but I'm going to give it a try by experinmenting with it in project I'm working on.
+
+# Some terms to know
+
+To wrap this post up, here's some terms I felt were important to understand when attempting to use a split development and production tables by schema approach in Dataform.
+
+* `workflow_settings.yaml`: a file to store Dataform workflow settings in YAML format. Here's some more ([link](https://docs.cloud.google.com/dataform/docs/manage-repository#about-workflow-settings-yaml)).
+* Workspace override: a repository setting to help create isolated development environments in Dataform. Here's some more ([link](https://docs.cloud.google.com/dataform/docs/configure-compilation#create-workspace-compilation-overrides)).
+* Release configuration: a repository setting to configure compilation and schedule executions. Here's some more ([link](https://docs.cloud.google.com/dataform/docs/configure-compilation)).
+* commitish: a reference or identifier that points to a specific commit (e.g., branch name; tag; a commit SHA).
+
+I hope this was a helpful summary of these docs.
+I learned something new.
+
+Post 04, filed.
