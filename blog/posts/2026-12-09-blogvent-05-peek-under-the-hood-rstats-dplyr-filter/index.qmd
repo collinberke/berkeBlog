@@ -1,0 +1,118 @@
+---
+title: "Peeking under the hood of dplyr's filter function"
+description: "Blogvent 2026 post 05"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-09"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - rstats
+  - tidyverse
+---
+
+It's day 09 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+This is post #05 for me, and I'm still aiming to catch up.
+
+I really liked [Jake Worth's day 09 prompt for blogvent](https://www.jakeworth.com/posts/prompts-for-blogvent/): under the hood of a built-in.
+Except, I wanted to write to this prompt exploring a function from an R library I use quite often, `dplyr::filter()`
+I'm going spend the next hour peeking under the hood of this function and make some notes about what I learn.
+This is a one-time, time-boxed pass through of the function, so I likely will miss or get something wrong.
+Any error in interpretation is solely mine.
+
+The source code for the function can be found on GitHub [here](https://github.com/tidyverse/dplyr/blob/main/R/filter.R).
+In it's current definition, including Roxygen documentation, the whole file spans 471 lines of code.
+In addition, the function makes calls to functions in other files in the package.
+So, to trace what's happening, I thought using a simple examples along with `debug()` was a useful way to work through the flow of the function.
+Let's use the following simple example:
+
+```{r}
+#| label: simple-filter-example
+library(dplyr)
+
+mtcars |> filter(cyl == 6)
+```
+
+Indeed, the result of the filter is not the focus here.
+The focus is on how the function got to this output.
+That's where `debug()` comes in.
+
+```{r}
+#| label: run-debug-on-filter
+#| eval: false
+debug(filter)
+
+mtcars |> filter(cyl == 6)
+```
+
+# What I observed
+
+The debugger's first break included this section:
+
+```{r}
+#| label: debugger-first-block
+#| eval: false
+debug:{
+  check_by_typo(...)
+  check_not_both_by_and_preserve({{ .by }}, .preserve)
+  UseMethod("filter")
+}
+```
+
+The first two steps were argument handling functions.
+The first makes sure users were using the correct `.by` argument.
+The second was a check to ensure users weren't attempting to use both `.by` and `.preserve`.
+
+The next step is the call to `UseMethod("filter")`.
+After reading `UseMethod()`'s docs, you find out it's utility is for method dispatching based on the class of the object being passed to the function.
+This function provides a simplified means for performing object-oriented programming in R.
+The object here is what was passed to the function using the `.data` argument.
+In this example, that's `class(.data)`, which outputs the class attribute for the object (i.e., `data.frame`).
+In simple terms, what `UseMethod()` will do is it will read this class attribute and dispatch the object to the method that handles the operations for this class of an object.
+
+So, if you continue the execution using the debugger, you get this next block of code:
+
+```{r}
+#| eval: false
+debug:{
+  filter_impl(
+    .data = .data,
+    ...,
+    .by = {{ .by }},
+    .preserve = .preserve,
+    .verb = "filter"
+  )
+}
+```
+
+This is where things get a little tricky to follow on what happens next, and I started to realize I would need much more time than I had to understand what was happening under the hood here, especially when it gets to parsing out how `filter_impl()` actually works.
+If you follow the source code, you'll find yourself in the [`generics.R` file](https://github.com/tidyverse/dplyr/blob/819c99f7284b3a413b391c60bea49ae7bfb8bafc/R/generics.R#L101), where some more `UseMethod()`'s calls take place.
+This then leads you to `dplyr_reconstruct()`, which then leads to the use of `dplyr_reconstruct(vec_slice(), data)`.
+I had a hard time finding `vec_slice()`, but I did find `vec2_slice()`'s definition, which can be seen [here](https://github.com/tidyverse/dplyr/blob/819c99f7284b3a413b391c60bea49ae7bfb8bafc/R/nth-value.R#L168).
+
+By the time I drilled down into searching for the definition of `vec_slice()`, I came to the conclusion that I wasn't going to fully understand how `dplyr::filter()` fully works with the time I had.
+Bummer.
+I kind of had to accept it's magic at some point.
+Indeed, this was just the execution of a simple filter.
+The complexity involved with expanded filter statements must get even more complicated.
+
+# Wrap up
+
+I succeeded in my initial intent of this post, which was to pop open the hood of a common function from a library I use regularly.
+I did learn more about `useMethod()` and the purpose of that function.
+However, I began to accept I wouldn't fully understand how all the pieces come together for `filter()` without considerably more time.
+I will say, though, GitHub's repo search feature was quite handy.
+All you need to do is hit '/' and you'll be able to search throughout the repo.
+
+I can say I learned a little bit more by peeking under the hood.
+If I'd given myself more time, I'd likely be able to parse more of how `dplyr::filter()` works at a deeper level.
+I also considered if my understanding would expand if I also explored [`filter()`'s test files](https://github.com/tidyverse/dplyr/blob/819c99f7284b3a413b391c60bea49ae7bfb8bafc/tests/testthat/test-filter.R).
+
+Post 05, filed.
