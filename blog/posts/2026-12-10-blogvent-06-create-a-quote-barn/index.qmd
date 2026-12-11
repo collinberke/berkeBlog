@@ -1,0 +1,71 @@
+---
+title: "Create a quote barn"
+description: "Blogvent 2026 post 06"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-10"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - miscellaneous
+---
+
+It's day 10 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+This is post #06 for me, and I'm still aiming to catch up.
+
+I'm a big fan of quotes.
+When I come across one I like, I take note of it.
+In the past, I used to shove these into a scattered spattering of hand-written notes and files on my computer.
+Earlier this year, I had come across a [blog](https://www.improvesomething.today/quote-barn/) that had a web page named the "Quote Barn".
+The purpose of it was simple: ["It is a web page with a barn full of quotations"](https://www.improvesomething.today/quote-barn/).
+
+I thought it was such a neat idea, I had to create something like it for myself.
+My version of it is just a markdown file that lives in my notes repository, named `quote-barn.md`
+What goes in this file?
+Any quote I come across, whether that be from stuff I've read, presentations I've attended, or from things I've bumped into while consuming media.
+
+The sections are all pretty straightforward and growing, but here are a couple examples of the sections I use:
+
+* On solving problems
+* On change
+* On life
+* On data
+* On media
+* Miscellaneous
+
+When placing a quote in the quote barn, I document the following:
+
+1. The quote as it's been stated.
+2. Who said it.
+3. Provide a link to where I can find the original source.
+
+I've found this quote barn handy for two reasons.
+For one, it's a great place to spend some time reflecting if you need a little inspiration or motivation.
+Second, it's a centralized place I can turn to when I'm looking for the perfect quote for a presentation or conversation.
+I no longer have to hunt for the note I took or spend time Googling it.
+Fewer quotes now are less likely to get wiped from my memory or lost to the internet.
+
+If you're like me and like to collect quotes, give a quote barn a try.
+Who knows, maybe you'll end up with a barn full of useful quotes to turn to.
+Maybe some useful quotes like the following:
+
+> The most dangerous phrase in the language is, "We've always done it this way"
+>
+> -- Grace Hopper, U.S. Navy Rear Admiral
+
+> Ritual behaviour does not have to be logical for it to be meaningful.
+>
+> -- Eleanor Parker, [Keeping the Bonfires Lit](https://www.historytoday.com/archive/out-margins/keeping-bonfires-lit)
+
+> Beyond the mountains, more mountains.
+>
+> -- Haitian proverb
+
+Post 05, filed.
