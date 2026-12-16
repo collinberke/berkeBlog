@@ -1,0 +1,106 @@
+---
+title: "The Hex Update: Issue 050"
+date: "2026-12-16"
+author: "Collin K. Berke, Ph.D."
+description: "Scientific rediscovery in marketing; Newsrooms must prepare their first-party data for AI; A call for more incrementality testing to marketers; and some other cool things I came across this week"
+format:
+  html:
+    link-external-newwindow: true
+toc: true
+from: markdown+emoji
+categories:
+  - the hex update
+  - media
+---
+
+# Let's catch up
+
+Welcome to Issue 050!
+
+Oofta, what a busy week last week was.
+I had little time for writing, as some other work was taking priority.
+So, I'm a little behind on posting this week.
+Although busy, I was able to spend time with family by going to see some Christmas lights.
+You sure can feel the full presence of the holiday season is upon us.
+
+Let's get started.
+
+# Three things
+
+Here's what caught my attention this week:
+
+### [The Wondeful World of Scientific Rediscovery](https://www.linkedin.com/pulse/wonderful-world-scientific-rediscovery-tino-meitz-xgqqe/) (blog)
+
+Here's an essay, authored by [Tino Meitz](https://www.linkedin.com/in/tino-meitz-b34107157/), that expanded my thinking.
+It explores the problems with transforming complex scientific ideas into simple commercial explanations, specifically within marketing.
+It really pushes one to go beyond the simplified explanation of phenomenon into asking deeper questions and doing the work of further inquiry.
+Here's a couple of quotes I'm walking away with:
+
+> A metric does not become valid merely because it has an appealing name.
+> Nor because it correlates with another measure.
+> Nor because it produces a particularly handsome dashboard.
+
+> The difficulty begins when communication replaces explanation, or when a useful shorthand acquires more scientific authority than the evidence justifies.
+
+### [Newsrooms Must Prepare for AI by Getting Their First-Party Data Right](https://newsproduct.org/blog/newsrooms-must-prepare-for-ai-by-getting-their-first-party-data-right) (blog)
+
+The main point from this post is clear:
+
+> For newsrooms to adapt to rapidly changing customer behaviors and evolve their failing revenue models, they must be able to collect, understand, and act on first-party data to connect with audience members directly.
+
+The post expanded upon how to address three challenges in this space:
+
+1. Lack of shared language or structure for first-party data.
+2. Data collection fragmentation.
+3. Leaders need to own their role in this work.
+
+To sum this all up, the article was clear that the "last-mile problem" will be the biggest challenge.
+That is, the effective strategic use of first-party data is just as much cultural and structural as it is technical.
+
+### [Incrementality Testing Got Cheap. Why Are Marketers And Business Schools Still Ignoring It?](https://www.adexchanger.com/data-driven-thinking/incrementality-testing-got-cheap-why-are-marketers-and-business-schools-still-ignoring-it/) (article)
+
+This article, from Meta's Chief Data Officer, [Alex Schultz](https://www.meta.com/about/leadership/alex-schultz/?srsltid=AY6E9638cYUjkdcwzCdudVoVZDsvJuOzEJ2MSEYvbIFuWX_I1V4I63e6), makes the case for incrementality testing when it comes to assessing the impact of advertising.
+It argues many marketers still rely on attribution measurement, which can be an invalid measurement of conversion events.
+The article also advocates for a greater focus on digital and search, as these are the channels receiving the majority of marketing spend.
+
+Check out the links above for the full story in each item, not just my brief summary and analysis.
+
+# What I found interesting this week
+
+So, I'm attempting to partake in [Blogvent 2026](https://www.collinberke.com/blog/posts/2026-12-06-blogvent-01-welcome/).
+I've slowed down recently because I've been short on time.
+I'm looking to pick it back up as there's still some time left.
+I've however been able to write the following blogs over the past week:
+
+* [Blogvent 2026, a post a day for 25 days](https://www.collinberke.com/blog/posts/2026-12-06-blogvent-01-welcome/)
+* [Screen recording on an iPhone](https://www.collinberke.com/blog/posts/2026-12-07-blogvent-03-screen-recording-on-iphone/)
+* [Notes on best practices for Google Dataform's workflow lifecycle](https://www.collinberke.com/blog/posts/2026-12-08-blogvent-04-google-bigquery-workflow-lifecycle-best-practices/)
+* [Peeking under the hood of dplyr's filter function](https://www.collinberke.com/blog/posts/2026-12-09-blogvent-05-peek-under-the-hood-rstats-dplyr-filter/)
+* [Create a quote barn](https://www.collinberke.com/blog/posts/2026-12-10-blogvent-06-create-a-quote-barn/)
+
+More incoming!
+
+## Cool things I recently bumped into
+
+A collection of links to things I've found cool recently (or was reminded are cool).
+
+* [How the Telephone Changed the World](https://newrepublic.com/article/218036/telephone-changed-world) (article)
+* [Data People Writing Stuff Webring Index](https://randyau.github.io/datawebring/) (blog)
+* [The best movie posters of the year 2026](https://www.creativereview.co.uk/article/the-best-movie-posters-of-the-year-2026/48m9svab0kcb9xq8pnxyqs9145) (article)
+* [Incubus - Pardon Me (from The Morning View Sessions)](https://www.youtube.com/watch?v=JS-Dpwq1j9I) (video)
+
+That's it for this update.
+I hope everyone out there is staying warm this holiday season.
+Button up and don't forget the hat and mittens.
+
+Here's to hoping you have a great rest of your week.
+I hope it's a good one.
+
+Cheers 🎉!
+
+# Let's connect
+
+If you found this content useful, please share.
+If you find these topics interesting and want to discuss further, let's connect:
+
+{{< include ../../../.includes/_connect.qmd >}}
