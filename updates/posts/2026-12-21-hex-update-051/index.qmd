@@ -1,0 +1,95 @@
+---
+title: "The Hex Update: Issue 051"
+date: "2026-12-21"
+author: "Collin K. Berke, Ph.D."
+description: "Predictions for journalism 2027; Three seconds to capture attention with vertical video; AI entertainment is still too sloppy for audiences; and some other cool things I came across this week"
+format:
+  html:
+    link-external-newwindow: true
+toc: true
+from: markdown+emoji
+categories:
+  - the hex update
+  - media
+---
+
+# Let's catch up
+
+Welcome to Issue 051.
+
+Howdy, folks!
+I'm sitting here on the cusp of a long break for the holiday season.
+I'm looking forward to taking a little rest to reset and refocus before the start of the new year.
+I'm also excited to tackle a few projects that have been parked on my to-do list for some time now.
+
+Let's get started.
+
+# Three things
+
+Here's what caught my attention this week:
+
+### [Predictions for Journalism, 2027](https://www.niemanlab.org/collection/predictions-2027/) (article)
+
+It's that time of year again, predictions are being made for 2027.
+The [Nieman Journalism Lab](https://www.niemanlab.org/) publishes predictions from professionals across journalism, news, and the media industry.
+Although I didn't get through all the predictions, here's some that caught my attention and I have read:
+
+* [We’ll stop talking about saving journalism and start talking about informing people](https://www.niemanlab.org/2026/12/well-stop-talking-about-saving-journalism-and-start-talking-about-informing-people/)
+* [The mushy middle won’t survive the AI era](https://www.niemanlab.org/2026/12/the-mushy-middle-wont-survive-the-ai-era/)
+* [The year to build a connected audience](https://www.niemanlab.org/2026/12/the-year-to-build-a-connected-audience/)
+* [The protocol powers the medium. That is the message](https://www.niemanlab.org/2026/12/the-protocol-powers-the-medium-that-is-the-message/)
+* [The attention economy will break](https://www.niemanlab.org/2026/12/the-attention-economy-will-break/)
+* [The year we move from insight to intelligence](https://www.niemanlab.org/2026/12/the-year-we-move-from-insight-to-intelligence/)
+* [Newsrooms will use simulation intelligence to predict audience behavior](https://www.niemanlab.org/2026/12/newsrooms-will-use-simulation-intelligence-to-predict-audience-behavior/)
+* [We’ll adapt to an audience that is unlearning how to read](https://www.niemanlab.org/2026/12/well-adapt-to-an-audience-that-is-unlearning-how-to-read/)
+
+I'm looking forward to going through a few more over my break.
+
+### [You Have Three Seconds: How CNN & NBCUniversal Are Rewriting The Rules Of Vertical Video](https://tvnewscheck.com/journalism/article/you-have-three-seconds-how-cnn-nbcuniversal-are-rewriting-the-rules-of-vertical-video/) (article)
+
+This article highlights the importance of vertical video in news production.
+As the article states, there’s huge demand for this video format.
+The article provides some direction on what works for vertical video to reach audiences.
+Then, it uses CNN as a case study, where it’s revealed the network produces over 35 vertical videos a day.
+It also makes it clear that this format is still governed by the same editorial standards as linear video, and it mentions the workflow challenges still present in the production and editing of vertical video.
+I thought the ending quote was worth some reflection:
+
+> What is clear is that vertical video has moved well past the experimental phase.
+> The newsrooms pulling ahead are those that have done the analytical work to understand what performs, trained journalists to report with a phone as naturally as a camera, and begun the harder task of building the institutional infrastructure that lets vertical production operate at the same standard as everything else they do.
+
+### [In 2026, AI entertainment was still too sloppy for its own good](https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky) (article)
+
+This article posited that stories crafted in 2026 with generative AI are advancing, though not many will be considered award winning pieces that audiences will want to see.
+Despite this point, the article highlights how AI is currently impacting the entertainment industry, and it makes clear that many audiences have little interest in AI generated content.
+The article shared several examples.
+
+Check out the links above for the full story in each item, not just my brief summary and analysis.
+
+# What I found interesting this week
+
+This week, I learned a [CRAN mirror](https://cran.r-project.org/mirrors.html) can go down or become unavailable.
+This was a fun little issue to chase down, and I learned a lot while trying to diagnose an issue.
+I'm currently drafting a blog post, which should be published in the next couple of days.
+The short of it, though: you can check the health of CRAN mirrors [here](https://cran.r-project.org/mirmon_report.html).
+
+## Cool things I recently bumped into
+
+A collection of links to things I've found cool recently (or was reminded are cool).
+
+* [Advent Calendar 2026: Wrapping Command-Line Tools from R](https://drmowinckels.io/advent/) (blog)
+* [When did pipe cleaners start being used in arts and crafts?](https://www.marketplace.org/story/2026/11/20/when-did-pipe-cleaners-start-being-used-in-arts-and-crafts) (article)
+* [Stellar: A science fiction magazine & podcast, charting the future to navigate the present](https://stellarscifi.com/) (website)
+* [Brigades - China Doll (Official Music Video)](https://www.youtube.com/watch?v=W2V7K61ooco) (video)
+
+That's it for this update.
+
+From my family to yours: We wish you a holiday filled with joy, and we hope this time of year brings you the chance to rest and prepare for the new year.
+
+Enjoy 🎉!
+
+# Let's connect
+
+If you found this content useful, please share.
+If you find these topics interesting and want to discuss further, let's connect:
+
+{{< include ../../../.includes/_connect.qmd >}}
