@@ -2,6 +2,8 @@
   {
     "listing": "/blog/index.html",
     "items": [
+      "/blog/posts/2026-12-21-blogvent-08-media-marketing-research-resources/index.html",
+      "/blog/posts/2026-12-17-blogvent-07-checking-r-stats-cran-mirror-health/index.html",
       "/blog/posts/2026-12-10-blogvent-06-create-a-quote-barn/index.html",
       "/blog/posts/2026-12-09-blogvent-05-peek-under-the-hood-rstats-dplyr-filter/index.html",
       "/blog/posts/2026-12-08-blogvent-04-google-bigquery-workflow-lifecycle-best-practices/index.html",
