@@ -1,0 +1,97 @@
+---
+title: "Maintaining a table of media and marketing research resources"
+description: "Blogvent 2026 post 08"
+format:
+  html:
+    link-external-newwindow: true
+execute:
+  eval: false
+date: "2026-12-21"
+author: "Collin K. Berke, Ph.D."
+toc: true
+code-link: true
+code-copy: true
+from: markdown+emoji
+categories:
+  - blogvent
+  - miscellaneous
+---
+
+It's day 21 of Blogvent 2026, a challenge to write a post a day for 25 days up until Christmas (Dec 25).
+This is post 08 for me, and I'm still aiming to catch up.
+
+I have a part of my site devoted to a list of [media and marketing research resources](https://www.collinberke.com/data-media-marketing-resources).
+It serves as a hub for me to find material for [The Hex Update](https://www.collinberke.com/updates/), which is my weekly newsletter.
+However, I really haven't promoted it much anywhere on my site.
+This blogvent post will focus on two things: describe how I update this table using [GitHub actions](https://github.com/features/actions) and highlight some changes I made to better promote it on my site.
+
+# Updating the table
+
+First off, I need some data to populate the table.
+This data is stored in this repository [here](https://github.com/collinberke/data-media-marketing-resources/).
+It's just a simple [`.csv`](https://github.com/collinberke/data-media-marketing-resources/blob/main/resources.csv) file with several fields for tracking and categorizing these resources.
+The repo's [README](https://github.com/collinberke/data-media-marketing-resources/blob/main/README.md) provides more information about what's included within the data.
+
+I'll update this file from time to time, as I come across additional resources.
+In fact, as part of this post [I added some additional resources](https://github.com/collinberke/data-media-marketing-resources/commit/db82593005ab4b91b82c72ad1edea2c9c189844e) to the list.
+
+GitHub actions is then used to render the tables into HTML and publish to my site.
+You can see the action [here](https://github.com/collinberke/berkeBlog/blob/master/.github/workflows/update-data-media-marketing-resources.yml).
+It's really quite simple.
+All it does is setup an environment with [R](https://cran.r-project.org/) and [Quarto](https://quarto.org/), which is used to render the files into static HTML.
+The final step in the action is to commit and push it for publishing on [Netlify](https://www.netlify.com/).
+
+I opt to have this as a manual workflow, where I initiate the rendering rather than it being automatic.
+This line in my workflow YAML file specifies this configuration for my workflow:
+
+```yaml
+on: [workflow_dispatch]
+```
+
+# Changes to my site
+
+My goal here was simple: make the resources list more prominent and accessible via the [homepage](https://www.collinberke.com/).
+To do this, I focused on adding links to the copy of the page to better inform and direct users to these pages.
+I like the top navigation bar, but on mobile the page was confusing, as it only showed users a hamburger menu option.
+In addition, users had to scroll before they saw any of the text on mobile.
+
+I made a couple modifications to improve the presence of the welcome text and to make it clear to users there's content worth a scroll.
+This included:
+
+* Tightening up some of the copy.
+* Dropping the social links under my picture and adding a link in case users want to [connect with me](https://www.collinberke.com/say-hi).
+* Modifying the size of my headshot.
+All I needed to do was add `image-width: 10em` in the YAML header.
+* Adding some custom CSS inline `<sytle>` divs to handle some of the odd fomatting being applied when viewing via a mobile device.
+To do this, I added the following to my `index.qmd` file in the root of my blog's directory:
+
+```html
+<style>
+/* Top clearance on all viewports */
+.about-entity {
+  padding-top: 2.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .about-entity,
+  .about-entity .about-image {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .about-contents {
+    margin-top: -2rem;
+    padding-top: 0;
+  }
+
+  .about-contents > p:first-child {
+    margin-top: 0;
+  }
+}
+</style>
+```
+
+It was interesting to learn that `@` in CSS is an [at-rule](https://www.w3schools.com/cssref/css_ref_atrules.php), a convention that allows for you to control how CSS behaves.
+Specifically, it was interesting to learn about [media queries](https://www.w3schools.com/cssref/atrule_media.php) through the use of `@media`, which allows you to apply styles to different media types (e.g. desktop, tablet, or mobile).
+
+Post 08, filed.
