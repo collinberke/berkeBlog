@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -38,16 +41,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-82e7d968386bc6f68bfceb5876b612a8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-fffa27e5c3e5cad3d8c8c9a3b11e76a2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-51554d11cc8afd774bd0f5ec0059fbce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-229de9691663d28f397dd99f4a1a70d3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,16 +102,10 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -139,7 +137,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -162,6 +160,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -191,13 +190,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -289,6 +294,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -303,15 +309,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Collin K. Berke, Ph.D.</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -343,8 +348,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -353,9 +359,9 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(51)</span></div><div class="category" data-category="bWVkaWE=">media <span class="quarto-category-count">(51)</span></div><div class="category" data-category="dGhlJTIwaGV4JTIwdXBkYXRl">the hex update <span class="quarto-category-count">(51)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(52)</span></div><div class="category" data-category="bWVkaWE=">media <span class="quarto-category-count">(52)</span></div><div class="category" data-category="dGhlJTIwaGV4JTIwdXBkYXRl">the hex update <span class="quarto-category-count">(52)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -424,7 +430,21 @@ Description
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1797832800000" data-listing-file-modified-sort="1797891416579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="646" data-listing-title-sort="The Hex Update: Issue 051" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1798351200000" data-listing-file-modified-sort="1798477603774" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="549" data-listing-title-sort="The Hex Update: Issue 052" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<span class="listing-date">Dec 27, 2026</span>
+</td>
+<td>
+<a href="../updates/posts/2026-12-27-hex-update-052/index.html" class="title listing-title">The Hex Update: Issue 052</a>
+</td>
+<td>
+<span class="listing-description">Marketers using experimentation to build trust with finance; Getting measurement right for marketing; Measuring impact of news; and some other cool things I came across this week</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1797832800000" data-listing-file-modified-sort="1798072311261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="646" data-listing-title-sort="The Hex Update: Issue 051" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 21, 2026</span>
@@ -438,7 +458,7 @@ Description
 
 </tr>
 
-<tr data-index="1" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1797400800000" data-listing-file-modified-sort="1797891416579" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="591" data-listing-title-sort="The Hex Update: Issue 050" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="2" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1797400800000" data-listing-file-modified-sort="1798072311261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="591" data-listing-title-sort="The Hex Update: Issue 050" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 16, 2026</span>
@@ -452,7 +472,7 @@ Description
 
 </tr>
 
-<tr data-index="2" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1796623200000" data-listing-file-modified-sort="1796627555943" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="628" data-listing-title-sort="The Hex Update: Issue 049" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="3" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1796623200000" data-listing-file-modified-sort="1798072311261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="628" data-listing-title-sort="The Hex Update: Issue 049" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 7, 2026</span>
@@ -466,7 +486,7 @@ Description
 
 </tr>
 
-<tr data-index="3" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1796018400000" data-listing-file-modified-sort="1796023581389" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="501" data-listing-title-sort="The Hex Update: Issue 048" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="4" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1796018400000" data-listing-file-modified-sort="1798072311260" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="501" data-listing-title-sort="The Hex Update: Issue 048" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 30, 2026</span>
@@ -480,7 +500,7 @@ Description
 
 </tr>
 
-<tr data-index="4" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1795413600000" data-listing-file-modified-sort="1795415909655" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="622" data-listing-title-sort="The Hex Update: Issue 047" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="5" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1795413600000" data-listing-file-modified-sort="1798072311260" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="622" data-listing-title-sort="The Hex Update: Issue 047" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 23, 2026</span>
@@ -494,7 +514,7 @@ Description
 
 </tr>
 
-<tr data-index="5" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1794808800000" data-listing-file-modified-sort="1794814675838" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="608" data-listing-title-sort="The Hex Update: Issue 046" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="6" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1794808800000" data-listing-file-modified-sort="1798072311260" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="608" data-listing-title-sort="The Hex Update: Issue 046" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 16, 2026</span>
@@ -508,7 +528,7 @@ Description
 
 </tr>
 
-<tr data-index="6" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1794204000000" data-listing-file-modified-sort="1794207425289" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="574" data-listing-title-sort="The Hex Update: Issue 045" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="7" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1794204000000" data-listing-file-modified-sort="1798072311259" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="574" data-listing-title-sort="The Hex Update: Issue 045" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 9, 2026</span>
@@ -522,7 +542,7 @@ Description
 
 </tr>
 
-<tr data-index="7" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1793599200000" data-listing-file-modified-sort="1793605697834" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="725" data-listing-title-sort="The Hex Update: Issue 044" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="8" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1793599200000" data-listing-file-modified-sort="1798072311259" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="725" data-listing-title-sort="The Hex Update: Issue 044" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 2, 2026</span>
@@ -536,7 +556,7 @@ Description
 
 </tr>
 
-<tr data-index="8" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1792990800000" data-listing-file-modified-sort="1793020771723" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="602" data-listing-title-sort="The Hex Update: Issue 043" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="9" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1792990800000" data-listing-file-modified-sort="1798072311259" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="602" data-listing-title-sort="The Hex Update: Issue 043" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Oct 26, 2026</span>
@@ -550,7 +570,7 @@ Description
 
 </tr>
 
-<tr data-index="9" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1791176400000" data-listing-file-modified-sort="1791182099006" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1159" data-listing-title-sort="The Hex Update: Issue 042" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="10" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1791176400000" data-listing-file-modified-sort="1798072311258" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1159" data-listing-title-sort="The Hex Update: Issue 042" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Oct 5, 2026</span>
@@ -564,7 +584,7 @@ Description
 
 </tr>
 
-<tr data-index="10" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1789966800000" data-listing-file-modified-sort="1789974888181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="515" data-listing-title-sort="The Hex Update: Issue 041" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="11" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1789966800000" data-listing-file-modified-sort="1798072311258" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="515" data-listing-title-sort="The Hex Update: Issue 041" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Sep 21, 2026</span>
@@ -578,7 +598,7 @@ Description
 
 </tr>
 
-<tr data-index="11" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1789362000000" data-listing-file-modified-sort="1789365015094" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1192" data-listing-title-sort="The Hex Update: Issue 040" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="12" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1789362000000" data-listing-file-modified-sort="1798072311257" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1192" data-listing-title-sort="The Hex Update: Issue 040" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Sep 14, 2026</span>
@@ -592,7 +612,7 @@ Description
 
 </tr>
 
-<tr data-index="12" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1788757200000" data-listing-file-modified-sort="1788759386725" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1345" data-listing-title-sort="The Hex Update: Issue 039" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="13" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1788757200000" data-listing-file-modified-sort="1798072311257" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1345" data-listing-title-sort="The Hex Update: Issue 039" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Sep 7, 2026</span>
@@ -606,7 +626,7 @@ Description
 
 </tr>
 
-<tr data-index="13" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1787547600000" data-listing-file-modified-sort="1787552967456" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1109" data-listing-title-sort="The Hex Update: Issue 038" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="14" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1787547600000" data-listing-file-modified-sort="1798072311257" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1109" data-listing-title-sort="The Hex Update: Issue 038" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Aug 24, 2026</span>
@@ -620,7 +640,7 @@ Description
 
 </tr>
 
-<tr data-index="14" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1786942800000" data-listing-file-modified-sort="1786940195397" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1082" data-listing-title-sort="The Hex Update: Issue 037" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="15" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1786942800000" data-listing-file-modified-sort="1798072311256" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1082" data-listing-title-sort="The Hex Update: Issue 037" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Aug 17, 2026</span>
@@ -634,7 +654,7 @@ Description
 
 </tr>
 
-<tr data-index="15" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1786338000000" data-listing-file-modified-sort="1786339367444" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1051" data-listing-title-sort="The Hex Update: Issue 036" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="16" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1786338000000" data-listing-file-modified-sort="1798072311256" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1051" data-listing-title-sort="The Hex Update: Issue 036" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Aug 10, 2026</span>
@@ -648,7 +668,7 @@ Description
 
 </tr>
 
-<tr data-index="16" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1785733200000" data-listing-file-modified-sort="1785822310944" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1130" data-listing-title-sort="The Hex Update: Issue 035" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="17" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1785733200000" data-listing-file-modified-sort="1798072311256" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1130" data-listing-title-sort="The Hex Update: Issue 035" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Aug 3, 2026</span>
@@ -662,7 +682,7 @@ Description
 
 </tr>
 
-<tr data-index="17" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1784523600000" data-listing-file-modified-sort="1784524922144" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1052" data-listing-title-sort="The Hex Update: Issue 034" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="18" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1784523600000" data-listing-file-modified-sort="1798072311255" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1052" data-listing-title-sort="The Hex Update: Issue 034" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jul 20, 2026</span>
@@ -676,7 +696,7 @@ Description
 
 </tr>
 
-<tr data-index="18" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1783918800000" data-listing-file-modified-sort="1783913000113" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1370" data-listing-title-sort="The Hex Update: Issue 033" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="19" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1783918800000" data-listing-file-modified-sort="1798072311255" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1370" data-listing-title-sort="The Hex Update: Issue 033" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jul 13, 2026</span>
@@ -690,7 +710,7 @@ Description
 
 </tr>
 
-<tr data-index="19" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1783314000000" data-listing-file-modified-sort="1783579945118" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="956" data-listing-title-sort="The Hex Update: Issue 032" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="20" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1783314000000" data-listing-file-modified-sort="1798072311254" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="956" data-listing-title-sort="The Hex Update: Issue 032" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jul 6, 2026</span>
@@ -704,7 +724,7 @@ Description
 
 </tr>
 
-<tr data-index="20" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1782795600000" data-listing-file-modified-sort="1783579710966" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1225" data-listing-title-sort="The Hex Update: Issue 031" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="21" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1782795600000" data-listing-file-modified-sort="1798072311254" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1225" data-listing-title-sort="The Hex Update: Issue 031" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jun 30, 2026</span>
@@ -718,7 +738,7 @@ Description
 
 </tr>
 
-<tr data-index="21" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1782018000000" data-listing-file-modified-sort="1783579710965" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1095" data-listing-title-sort="The Hex Update: Issue 030" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="22" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1782018000000" data-listing-file-modified-sort="1798072311253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1095" data-listing-title-sort="The Hex Update: Issue 030" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jun 21, 2026</span>
@@ -732,7 +752,7 @@ Description
 
 </tr>
 
-<tr data-index="22" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1781413200000" data-listing-file-modified-sort="1783579710965" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1073" data-listing-title-sort="The Hex Update: Issue 029" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="23" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1781413200000" data-listing-file-modified-sort="1798072311253" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1073" data-listing-title-sort="The Hex Update: Issue 029" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jun 14, 2026</span>
@@ -746,7 +766,7 @@ Description
 
 </tr>
 
-<tr data-index="23" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1780808400000" data-listing-file-modified-sort="1783579710965" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1177" data-listing-title-sort="The Hex Update: Issue 028" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="24" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1780808400000" data-listing-file-modified-sort="1798072311252" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1177" data-listing-title-sort="The Hex Update: Issue 028" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jun 7, 2026</span>
@@ -760,7 +780,7 @@ Description
 
 </tr>
 
-<tr data-index="24" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1780203600000" data-listing-file-modified-sort="1783579710965" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1174" data-listing-title-sort="The Hex Update: Issue 027" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="25" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1780203600000" data-listing-file-modified-sort="1798072311252" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1174" data-listing-title-sort="The Hex Update: Issue 027" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">May 31, 2026</span>
@@ -774,7 +794,7 @@ Description
 
 </tr>
 
-<tr data-index="25" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1779598800000" data-listing-file-modified-sort="1783579710965" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1097" data-listing-title-sort="The Hex Update: Issue 026" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="26" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1779598800000" data-listing-file-modified-sort="1798072311252" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1097" data-listing-title-sort="The Hex Update: Issue 026" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">May 24, 2026</span>
@@ -788,7 +808,7 @@ Description
 
 </tr>
 
-<tr data-index="26" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1778821200000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1114" data-listing-title-sort="The Hex Update: Issue 025" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="27" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1778821200000" data-listing-file-modified-sort="1798072311251" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1114" data-listing-title-sort="The Hex Update: Issue 025" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">May 15, 2026</span>
@@ -802,7 +822,7 @@ Description
 
 </tr>
 
-<tr data-index="27" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1778216400000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1372" data-listing-title-sort="The Hex Update: Issue 024" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="28" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1778216400000" data-listing-file-modified-sort="1778510615523" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1372" data-listing-title-sort="The Hex Update: Issue 024" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">May 8, 2026</span>
@@ -816,7 +836,7 @@ Description
 
 </tr>
 
-<tr data-index="28" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1777525200000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1387" data-listing-title-sort="The Hex Update: Issue 023" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="29" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1777525200000" data-listing-file-modified-sort="1778510615523" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1387" data-listing-title-sort="The Hex Update: Issue 023" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Apr 30, 2026</span>
@@ -830,7 +850,7 @@ Description
 
 </tr>
 
-<tr data-index="29" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1777093200000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1294" data-listing-title-sort="The Hex Update: Issue 022" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="30" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1777093200000" data-listing-file-modified-sort="1778510615522" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1294" data-listing-title-sort="The Hex Update: Issue 022" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Apr 25, 2026</span>
@@ -844,7 +864,7 @@ Description
 
 </tr>
 
-<tr data-index="30" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1776315600000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1260" data-listing-title-sort="The Hex Update: Issue 021" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="31" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1776315600000" data-listing-file-modified-sort="1778510615522" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1260" data-listing-title-sort="The Hex Update: Issue 021" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Apr 16, 2026</span>
@@ -858,7 +878,7 @@ Description
 
 </tr>
 
-<tr data-index="31" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1775710800000" data-listing-file-modified-sort="1783579710964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1319" data-listing-title-sort="The Hex Update: Issue 020" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="32" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1775710800000" data-listing-file-modified-sort="1778510615521" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1319" data-listing-title-sort="The Hex Update: Issue 020" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Apr 9, 2026</span>
@@ -872,7 +892,7 @@ Description
 
 </tr>
 
-<tr data-index="32" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1775106000000" data-listing-file-modified-sort="1783579710963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1307" data-listing-title-sort="The Hex Update: Issue 019" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="33" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1775106000000" data-listing-file-modified-sort="1778510615521" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1307" data-listing-title-sort="The Hex Update: Issue 019" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Apr 2, 2026</span>
@@ -886,7 +906,7 @@ Description
 
 </tr>
 
-<tr data-index="33" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1774501200000" data-listing-file-modified-sort="1783579710963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1166" data-listing-title-sort="The Hex Update: Issue 018" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="34" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1774501200000" data-listing-file-modified-sort="1778510615521" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1166" data-listing-title-sort="The Hex Update: Issue 018" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Mar 26, 2026</span>
@@ -900,7 +920,7 @@ Description
 
 </tr>
 
-<tr data-index="34" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1773896400000" data-listing-file-modified-sort="1783579710963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1172" data-listing-title-sort="The Hex Update: Issue 017" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="35" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1773896400000" data-listing-file-modified-sort="1778510615520" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1172" data-listing-title-sort="The Hex Update: Issue 017" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Mar 19, 2026</span>
@@ -914,7 +934,7 @@ Description
 
 </tr>
 
-<tr data-index="35" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1773291600000" data-listing-file-modified-sort="1783579710963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1068" data-listing-title-sort="The Hex Update: Issue 016" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="36" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1773291600000" data-listing-file-modified-sort="1778510615520" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1068" data-listing-title-sort="The Hex Update: Issue 016" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Mar 12, 2026</span>
@@ -928,7 +948,7 @@ Description
 
 </tr>
 
-<tr data-index="36" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1771826400000" data-listing-file-modified-sort="1783579710963" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1029" data-listing-title-sort="The Hex Update: Issue 015" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="37" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1771826400000" data-listing-file-modified-sort="1778510615519" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1029" data-listing-title-sort="The Hex Update: Issue 015" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Feb 23, 2026</span>
@@ -942,7 +962,7 @@ Description
 
 </tr>
 
-<tr data-index="37" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1771135200000" data-listing-file-modified-sort="1783579710962" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1132" data-listing-title-sort="The Hex Update: Issue 014" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="38" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1771135200000" data-listing-file-modified-sort="1778510615519" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1132" data-listing-title-sort="The Hex Update: Issue 014" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Feb 15, 2026</span>
@@ -956,7 +976,7 @@ Description
 
 </tr>
 
-<tr data-index="38" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1770357600000" data-listing-file-modified-sort="1783579710962" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="1000" data-listing-title-sort="The Hex Update: Issue 013" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="39" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1770357600000" data-listing-file-modified-sort="1778510615518" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="1000" data-listing-title-sort="The Hex Update: Issue 013" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Feb 6, 2026</span>
@@ -970,7 +990,7 @@ Description
 
 </tr>
 
-<tr data-index="39" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1769666400000" data-listing-file-modified-sort="1783579710962" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1319" data-listing-title-sort="The Hex Update: Issue 012" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="40" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1769666400000" data-listing-file-modified-sort="1778510615518" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1319" data-listing-title-sort="The Hex Update: Issue 012" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jan 29, 2026</span>
@@ -984,7 +1004,7 @@ Description
 
 </tr>
 
-<tr data-index="40" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1768456800000" data-listing-file-modified-sort="1783579710962" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="883" data-listing-title-sort="The Hex Update: Issue 011" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="41" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1768456800000" data-listing-file-modified-sort="1778510615517" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="883" data-listing-title-sort="The Hex Update: Issue 011" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jan 15, 2026</span>
@@ -998,7 +1018,7 @@ Description
 
 </tr>
 
-<tr data-index="41" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1767938400000" data-listing-file-modified-sort="1783579710962" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1164" data-listing-title-sort="The Hex Update: Issue 010" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="42" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1767938400000" data-listing-file-modified-sort="1778510615517" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1164" data-listing-title-sort="The Hex Update: Issue 010" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jan 9, 2026</span>
@@ -1012,7 +1032,7 @@ Description
 
 </tr>
 
-<tr data-index="42" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1767247200000" data-listing-file-modified-sort="1783579710961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="943" data-listing-title-sort="The Hex Update: Issue 009" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="43" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1767247200000" data-listing-file-modified-sort="1778510615516" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="943" data-listing-title-sort="The Hex Update: Issue 009" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jan 1, 2026</span>
@@ -1026,7 +1046,7 @@ Description
 
 </tr>
 
-<tr data-index="43" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1766642400000" data-listing-file-modified-sort="1783579710961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="846" data-listing-title-sort="The Hex Update: Issue 008" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="44" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1766642400000" data-listing-file-modified-sort="1778510615516" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="846" data-listing-title-sort="The Hex Update: Issue 008" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 25, 2025</span>
@@ -1040,7 +1060,7 @@ Description
 
 </tr>
 
-<tr data-index="44" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1766124000000" data-listing-file-modified-sort="1783579710961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1130" data-listing-title-sort="The Hex Update: Issue 007" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="45" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1766124000000" data-listing-file-modified-sort="1778510615515" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1130" data-listing-title-sort="The Hex Update: Issue 007" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 19, 2025</span>
@@ -1054,7 +1074,7 @@ Description
 
 </tr>
 
-<tr data-index="45" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1765519200000" data-listing-file-modified-sort="1783579710961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1154" data-listing-title-sort="The Hex Update: Issue 006" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="46" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1765519200000" data-listing-file-modified-sort="1778510615514" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1154" data-listing-title-sort="The Hex Update: Issue 006" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 12, 2025</span>
@@ -1068,7 +1088,7 @@ Description
 
 </tr>
 
-<tr data-index="46" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1764914400000" data-listing-file-modified-sort="1783579710961" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1116" data-listing-title-sort="The Hex Update: Issue 005" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="47" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1764914400000" data-listing-file-modified-sort="1778510615514" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1116" data-listing-title-sort="The Hex Update: Issue 005" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Dec 5, 2025</span>
@@ -1082,7 +1102,7 @@ Description
 
 </tr>
 
-<tr data-index="47" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1763704800000" data-listing-file-modified-sort="1783579710960" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1137" data-listing-title-sort="The Hex Update: Issue 004" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="48" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1763704800000" data-listing-file-modified-sort="1778510615513" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1137" data-listing-title-sort="The Hex Update: Issue 004" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 21, 2025</span>
@@ -1096,7 +1116,7 @@ Description
 
 </tr>
 
-<tr data-index="48" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1763013600000" data-listing-file-modified-sort="1783579710960" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="980" data-listing-title-sort="The Hex Update: Issue 003" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="49" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1763013600000" data-listing-file-modified-sort="1778510615513" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="980" data-listing-title-sort="The Hex Update: Issue 003" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 13, 2025</span>
@@ -1110,7 +1130,7 @@ Description
 
 </tr>
 
-<tr data-index="49" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1730523600000" data-listing-file-modified-sort="1783579710960" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3143" data-listing-title-sort="The Hex Update: Issue 002" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="50" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1730523600000" data-listing-file-modified-sort="1778510615513" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3143" data-listing-title-sort="The Hex Update: Issue 002" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Nov 2, 2024</span>
@@ -1124,7 +1144,7 @@ Description
 
 </tr>
 
-<tr data-index="50" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1720587600000" data-listing-file-modified-sort="1783579710959" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2830" data-listing-title-sort="The Hex Update: Issue 001" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="51" data-categories="dGhlJTIwaGV4JTIwdXBkYXRlJTJDbWVkaWE=" data-listing-date-sort="1720587600000" data-listing-file-modified-sort="1778510615512" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2830" data-listing-title-sort="The Hex Update: Issue 001" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <span class="listing-date">Jul 10, 2024</span>
@@ -1149,15 +1169,50 @@ Description
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1236,7 +1291,8 @@ Description
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1245,8 +1301,69 @@ Description
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1260,6 +1377,7 @@ Description
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1422,44 +1540,54 @@ Description
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1557,6 +1685,9 @@ Description
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
