@@ -1,0 +1,98 @@
+---
+title: "The Hex Update: Issue 052"
+date: "2026-12-27"
+author: "Collin K. Berke, Ph.D."
+description: "Marketers using experimentation to build trust with finance; Getting measurement right for marketing; Measuring impact of news; and some other cool things I came across this week"
+format:
+  html:
+    link-external-newwindow: true
+toc: true
+from: markdown+emoji
+categories:
+  - the hex update
+  - media
+---
+
+# Let's catch up
+
+Welcome to Issue 052.
+
+Hey folks.
+We're closing in on the end of the year.
+It's hard to believe this is the last update of 2026!
+So, enjoy.
+
+I'll see you on the other side of the new year.
+
+Let's get to learning.
+
+# Three things
+
+Here's what caught my attention this week:
+
+### [The Ad Measurement Experiments Your CFO Will Love](https://www.adexchanger.com/data-driven-thinking/the-ad-measurement-experiments-your-cfo-will-love/) (article)
+
+This article suggests marketers lean on experimentation to provide evidence of the effectiveness of marketing to financial teams.
+To do this, the article suggests the use of four specific types of experimentation: incrementality testing; interaction tests to isolate cross-channel effects; spend level tests to view the impact of additional spend; and investment into long-term experimentation efforts.
+I found this quote worth some additional thought:
+
+> If marketers want finance to trust them, they should start building an experimentation program around the questions finance actually asks.
+
+### [Get measurement wrong, and you’ll be left holding the bag (and likely, an empty bag)](https://www.thecurrent.com/opinion/op-ed-kristi-argyilan-trade-desk-measurement-proof) (article)
+
+This article features several points about how approaches to measurement are informing and changing marketing.
+Specifically, it's point of view was this:
+
+> what drives growth needs to inform where the money goes
+
+To provide this proof, the article suggests three approaches:
+
+* "Zero in on the highest quality outcomes data" (i.e., connecting marketing efforts with first-party data)
+* "Give credit where credit is due" (i.e., lean into incremental lift from upper funnel channels)
+* "Influence decisions in real time" (i.e., mid-flight campaign changes are now becoming more possible)
+
+Several methods of measurement were discussed in the article.
+
+### [Metrics that matter: Measuring news impact beyond clicks, views and awards](https://www.editorandpublisher.com/stories/metrics-that-matter-measuring-news-impact-beyond-clicks-views-and-awards,264788) (article)
+
+The focus of this article was to overview how newsrooms measure impact.
+However, the majority still lack some form of framework to use this type of measurement.
+As such, the author included several examples of how newsrooms measure impact.
+The final quote from the article captured my attention:
+
+> For smaller newsrooms, her advice is practical: clarify desired outcomes, track indicators relevant to those goals and embrace qualitative evidence.
+> Measuring impact ultimately requires asking not simply how many people encountered a story, but what changed afterward — and what evidence connects that change to the reporting.
+
+Check out the links above for the full story in each item, not just my brief summary and analysis.
+
+# What I found interesting this week
+
+Although I was short of my goal for Blogvent 2026, I was still able to publish one additional post.
+This post focused on how I maintain a table of [media and marketing research resources](https://www.collinberke.com/blog/posts/2026-12-21-blogvent-08-media-marketing-research-resources/).
+
+Last week, I even made mention of a [forthcoming post about how to check R CRAN mirror health](https://www.collinberke.com/blog/posts/2026-12-17-blogvent-07-checking-r-stats-cran-mirror-health/).
+This post is now published.
+
+Despite not meeting my goal for 2026, I'm still treating my attempt as a success.
+It was a catalyst to get me started on the right foot for writing posts in 2027.
+
+## Cool things I recently bumped into
+
+A collection of links to things I've found cool recently (or was reminded are cool).
+
+* [Nearly 40 Christmas Songs Generate $1 Million Each](https://www.insideradio.com/free/nearly-40-christmas-songs-generate-1-million-each/article_55d6709b-7d92-44a2-a3e1-13df0cf1a04b.html) (article)
+* [Which movies are more Christmassy than Die Hard?](https://stephenfollows.com/p/which-movies-are-more-christmassy-than-die-hard) (blog)
+* [Slash Pages: A guide to common pages you can add to your website](https://slashpages.net/) (website)
+
+That's it for this update.
+
+I hope you have a good start to your 2027, and the year ahead bestows upon you good fortune.
+
+Godspeed.
+
+# Let's connect
+
+If you found this content useful, please share.
+If you find these topics interesting and want to discuss further, let's connect:
+
+{{< include ../../../.includes/_connect.qmd >}}
